@@ -137,86 +137,6 @@ footer a{display:inline-block;padding:10px 0}
 @media (max-width:360px){.wrap{width:calc(100% - 28px)}.cartao{padding:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<style>
-/* ===== Versao 2: tema noite em Paris ===== */
-:root{--creme:#0f0d18;--areia:#1d1930;--linha:#332d4d;--azul:#fbf3e6;--suave:#c3bdd6;--claro:#ffd9b0;--cor:#ff9166}
-body{background:var(--creme);color:#ece8f5}
-header{background:rgba(15,13,24,.82)!important;backdrop-filter:blur(14px)}
-nav{background:transparent}
-@media (max-width:900px){nav{background:#15121f!important}}
-.menu{color:var(--azul)}
-.btn:not(.vazado){background:var(--cor)!important;color:#1a0b05!important;border-color:var(--cor)!important}
-.btn{transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(255,145,102,.28)}
-.btn.vazado{color:var(--azul);border-color:var(--azul);background:transparent}
-section.alt{background:#15121f}
-.cartao,.programa,details,.escolha a,.fatos div,.opcoes li{background:#1a1629;border-color:var(--linha)}
-.cartao,.escolha a{transition:transform .3s,border-color .3s,box-shadow .3s}
-.cartao:hover,.escolha a:hover{transform:translateY(-8px);border-color:var(--cor);box-shadow:0 20px 45px rgba(0,0,0,.45)}
-.final{background:linear-gradient(120deg,#3b1e5c,#7a2148,#1d2f66,#3b1e5c);background-size:300% 300%;animation:ceu 14s ease infinite}
-footer{background:#09080f}
-.foto img{transition:transform .7s}
-.foto:hover img{transform:scale(1.06)}
-h2{font-size:clamp(2rem,4.5vw,3.2rem)}
-
-/* palco */
-.palco{position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 70px));display:grid;align-items:center;padding:44px 0 90px;background:var(--fundo,#1b2a5e);transition:background-color .9s}
-.palco::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 45%,rgba(255,255,255,.16),transparent 55%),linear-gradient(transparent 65%,rgba(0,0,0,.35));pointer-events:none}
-.palco h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.cena{grid-area:1/1;position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
-.cena>*{min-width:0}
-.cena.on{opacity:1;visibility:visible}
-.gigante{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:clamp(4.5rem,19vw,17rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);z-index:-1;pointer-events:none}
-.cena .titulo{font-family:var(--serif);font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:1.08;color:#fff;margin:10px 0 18px}
-.cena .sub{max-width:46ch;color:#f1ecf7;margin-bottom:26px}
-.cena .rot{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#ffd9b0}
-.cena .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.cena .btn.vazado{color:#fff;border-color:#fff}
-.cena .texto-cena>*{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
-.cena.on .texto-cena>*{opacity:1;transform:none}
-.cena.on .texto-cena>:nth-child(2){transition-delay:.12s}
-.cena.on .texto-cena>:nth-child(3){transition-delay:.24s}
-.cena.on .texto-cena>:nth-child(4){transition-delay:.36s}
-.quadro{justify-self:center;width:min(100%,400px);aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35);transform:translateY(50px) rotate(5deg) scale(.92);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.cena.on .quadro{transform:none;animation:flutua 6s ease-in-out 1s infinite}
-.quadro img{width:100%;height:100%;object-fit:cover;display:block}
-.controles{position:absolute;z-index:3;left:0;right:0;bottom:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 12px}
-.controles button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.2);color:#fff;font:inherit;font-size:.85rem;cursor:pointer}
-.controles button[aria-pressed=true]{background:#fff;color:#17121f;font-weight:700}
-
-.faixa{overflow:hidden;background:var(--cor);color:#1a0b05;padding:14px 0;font-family:var(--serif);font-style:italic;font-size:1.35rem}
-.faixa div{display:flex;width:max-content;animation:corre 28s linear infinite}
-.faixa span{white-space:nowrap;padding-right:36px}
-.progresso{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--cor);transform-origin:0 50%;transform:scaleX(0);z-index:99}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
-.rv.visto{opacity:1;transform:none}
-.cartao.rv.visto:hover{transform:translateY(-8px)}
-@keyframes ceu{50%{background-position:100% 50%}}
-@keyframes flutua{50%{transform:translateY(-14px)}}
-@keyframes corre{to{transform:translateX(-50%)}}
-@media (max-width:900px){
- .cena{grid-template-columns:1fr;text-align:center;gap:26px}
- .cena .quadro{order:-1;width:min(68%,270px)}
- .cena .acoes{justify-content:center}
- .cena .sub{margin-inline:auto}
- .controles{bottom:14px}
- .palco{padding-bottom:120px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
-<style>
-[hidden]{display:none!important}
-.estreito{max-width:760px}
-fieldset{border:1px solid var(--linha);border-radius:16px;padding:22px;margin-bottom:16px;min-width:0;background:#1a1629}
-legend{font-family:var(--serif);font-size:1.3rem;padding:0 6px;color:var(--azul)}
-legend small{display:block;font-family:sans-serif;font-size:.8rem;color:var(--cor)}
-fieldset label{display:flex;gap:12px;align-items:center;min-height:48px;padding:0 14px;margin-top:10px;border:1px solid var(--linha);border-radius:12px;cursor:pointer}
-fieldset label:has(:checked){border-color:var(--cor);background:#2a2140}
-#aviso{color:var(--cor);min-height:1.5em}
-button.btn{font:inherit;font-weight:700;cursor:pointer}
-button.btn[hidden]{display:none}
-#agenda iframe{width:100%;height:640px;border:0;border-radius:12px;background:#fff}
-</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -227,10 +147,10 @@ button.btn[hidden]{display:none}
     <button class="menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
     <nav id="navegacao" aria-label="Principal">
       <ul>
-        <li><a href="#nivel">Teste de nível</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
         <li><a href="#quem-sou">Quem sou</a></li>
         <li><a href="#servicos">Cursos e aulas</a></li>
-        <li><a href="#agendar">Agendar</a></li>
+        <li><a href="#escolher">Como escolher</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>
         <li><a data-contato data-msg="Olá, Yanara! Vim pelo site e quero saber mais sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener"><strong>Falar com a Yanara</strong></a></li>
       </ul>
@@ -240,32 +160,26 @@ button.btn[hidden]{display:none}
 
 <main id="conteudo">
 
-<section class="palco" id="topo" aria-label="Destaques">
-    <h1>Yanara Barbosa, professora de francês em João Pessoa e online</h1>
-    <div class="cena wrap on" data-fundo="#1b2a5e" data-nome="Yanara">
-      <span class="gigante" aria-hidden="true">Bonjour</span>
-      <div class="texto-cena"><p class="rot">Professora de francês · João Pessoa e online</p><p class="titulo">Viva experiências em língua francesa</p><p class="sub">Para começar do zero, ler, conversar, viajar ou fazer uma prova.</p><div class="acoes"><a class="btn" href="#nivel">Descobrir meu nível</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/profile.jpg" alt="Professora Yanara Barbosa" style="object-position:62% 50%"></div>
+<!-- 1. Topo -->
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <p class="convite">Vamos conversar sobre o seu francês?</p>
+      <h1>Viva experiências de aprendizagem em <em>língua francesa</em></h1>
+      <p class="lead">Sou Yanara Barbosa, professora de francês. Tenho caminhos para quem nunca estudou e quer começar, para quem quer ler e conversar em francês e para quem quer se aprofundar, viajar ou fazer uma prova. Online e presencial em João Pessoa.</p>
+      <div class="botoes">
+        <a class="btn" href="#imersao">Começar pela Imersão</a>
+        <a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a>
+      </div>
+      <p class="nota" data-canal>A conversa é pelo direct do Instagram.</p>
     </div>
-    <div class="cena wrap" data-fundo="#8a3b1f" data-nome="Imersão" inert>
-      <span class="gigante" aria-hidden="true">Allons-y</span>
-      <div class="texto-cena"><p class="rot">Para quem nunca estudou</p><p class="titulo">Imersão em Francês</p><p class="sub">18h para experimentar, aprender e se expressar em francês. Dezembro de 2026.</p><div class="acoes"><a class="btn" href="#imersao">Conhecer a Imersão</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/post_2.jpg" alt="Divulgação da Imersão em Francês"></div>
+    <div class="retrato">
+      <!-- FOTO 1: retrato da Yanara -->
+      <div class="foto"><span>Foto da Yanara</span><img src="assets/images/profile.jpg" alt="Professora Yanara Barbosa" style="object-position:62% 50%" width="800" height="1000" onerror="this.remove()"></div>
+      <p class="legenda"><strong>Yanara Barbosa</strong><span>Professora de Francês · Ateliê Francês</span></p>
     </div>
-    <div class="cena wrap" data-fundo="#5c1736" data-nome="Clube" inert>
-      <span class="gigante" aria-hidden="true">Lire</span>
-      <div class="texto-cena"><p class="rot">Literatura · Língua · Cultura</p><p class="titulo">Clube de Leitura Bilíngue</p><p class="sub">Um encontro entre pessoas, histórias e idiomas. 2ª edição em dezembro de 2026.</p><div class="acoes"><a class="btn" href="#clube">Conhecer o Clube</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/post_3.jpg" alt="Yanara Barbosa com um livro em português e em francês"></div>
-    </div>
-    <div class="cena wrap" data-fundo="#1f4a3d" data-nome="Aulas" inert>
-      <span class="gigante" aria-hidden="true">Parler</span>
-      <div class="texto-cena"><p class="rot">Ateliê Francês</p><p class="titulo">Aulas para o seu objetivo</p><p class="sub">Conversação, gramática, viagem, exames e mentoria particular.</p><div class="acoes"><a class="btn" href="#aulas">Ver as aulas</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/post_4.jpg" alt="Computador e xícara sobre a mesa de estudo" style="object-position:50% 0"></div>
-    </div>
-    <div class="controles"></div>
+  </div>
 </section>
-
-<div class="faixa" aria-hidden="true"><div><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span></div></div>
 
 <div class="fatos">
   <div><strong>18h</strong><span>de Imersão para quem quer começar</span></div>
@@ -277,11 +191,24 @@ button.btn[hidden]{display:none}
 <section id="como-funciona">
   <div class="wrap">
     <p class="olho">Como funciona</p>
-    <h2>Três passos</h2>
+    <h2>Três passos até começar</h2>
+    <p class="intro">Você não precisa saber tudo antes de chamar. Basta contar o que procura.</p>
     <div class="grade">
-      <article class="cartao"><div class="num">1</div><h3>Faça o teste</h3><p>Poucas perguntas para ter uma ideia do seu nível.</p></article>
-      <article class="cartao"><div class="num">2</div><h3>Marque um Meet</h3><p>Nele a Yanara avalia a sua fala e a sua escuta.</p></article>
-      <article class="cartao"><div class="num">3</div><h3>Comece</h3><p>Com o curso que combina com o seu momento.</p></article>
+      <article class="cartao">
+        <div class="num">1</div>
+        <h3>Escolha o seu caminho</h3>
+        <p>Imersão para iniciantes, Clube de Leitura Bilíngue ou aulas. Se estiver em dúvida, veja <a href="#escolher">como escolher</a>.</p>
+      </article>
+      <article class="cartao">
+        <div class="num">2</div>
+        <h3>Fale com a Yanara</h3>
+        <p>Mande uma mensagem contando o seu objetivo. Para a Imersão, você também pode comentar “experiência” na publicação dela.</p>
+      </article>
+      <article class="cartao">
+        <div class="num">3</div>
+        <h3>Combine e comece</h3>
+        <p>Confirme formato, datas, horários e valor. Depois é só começar a viver o francês.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -296,9 +223,15 @@ button.btn[hidden]{display:none}
     <div class="texto">
       <p class="olho">Quem sou eu</p>
       <h2>Ensino francês com a alma</h2>
-      <p>Sou Yanara Barbosa, professora de francês em João Pessoa, à frente do Ateliê Francês.</p>
-      <blockquote>“Errar também é aprender.”</blockquote>
-      <a class="btn" href="#agendar">Agendar um momento</a>
+      <blockquote>“Gosto de lecionar com a alma, com sensibilidade e afetos que tragam leveza aos processos de quem deseja atravessar fronteiras e construir pontes.”</blockquote>
+      <p>Sou Yanara Barbosa, professora de francês em João Pessoa e à frente do Ateliê Francês. Para mim, “aprender um idioma vai muito além da gramática: começa pelo interesse e se fortalece com a dedicação”.</p>
+      <p>Nas minhas aulas há espaço para tentar. “Errar também é aprender.” E eu sigo estudando junto: “aprendo e ensino-me”.</p>
+      <ul class="lista">
+        <li>Professora de francês</li>
+        <li>Ateliê Francês, por Yanara Barbosa</li>
+        <li>Formação continuada (novembro de 2026): imersão pedagógica de dois dias para professores de francês do Nordeste, promovida pela Embaixada da França no Brasil com a FBPF, o CLEMI e o Réseau Canopé</li>
+      </ul>
+      <a class="btn" data-contato data-msg="Olá, Yanara! Li sobre você no site e quero conversar." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Conversar com a Yanara</a>
     </div>
   </div>
 </section>
@@ -379,8 +312,8 @@ button.btn[hidden]{display:none}
         <div>
           <h3>Aulas do Ateliê Francês</h3>
           <p>Há aulas para iniciantes e para quem quer aprofundar. Escolha o assunto que combina com o seu objetivo.</p>
-          
-          <a class="btn" href="#agendar">Agendar um momento</a>
+          <p class="para">Os planos e horários ficam em uma página separada.</p>
+          <a class="btn" href="https://parluno.com/unique.cursos" target="_blank" rel="noopener">Ver planos e horários</a>
         </div>
       </div>
       <div class="grade">
@@ -425,49 +358,24 @@ button.btn[hidden]{display:none}
   </div>
 </section>
 
-<!-- 5. Teste de nivel -->
-<section class="alt" id="nivel">
-  <div class="wrap estreito">
-    <p class="olho">Teste de nível</p>
-    <h2>Qual é o seu francês hoje?</h2>
-    <p class="intro">12 perguntas rápidas, sem cadastro. O resultado é só uma estimativa: fala e escuta são avaliadas no Meet.</p>
-    <button class="btn" type="button" id="comecar">Começar o teste</button>
-    <form id="teste" hidden novalidate>
-<fieldset data-nivel="A1" hidden><legend><small>Pergunta 1 de 12</small>Je ___ brésilienne.</legend><label><input type="radio" name="q0" value="0"> <span lang="fr">es</span></label><label><input type="radio" name="q0" value="1"> <span lang="fr">suis</span></label><label><input type="radio" name="q0" value="0"> <span lang="fr">est</span></label><label><input type="radio" name="q0" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="A1" hidden><legend><small>Pergunta 2 de 12</small>Nous ___ à João Pessoa.</legend><label><input type="radio" name="q1" value="1"> <span lang="fr">habitons</span></label><label><input type="radio" name="q1" value="0"> <span lang="fr">habitez</span></label><label><input type="radio" name="q1" value="0"> <span lang="fr">habitent</span></label><label><input type="radio" name="q1" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="A1" hidden><legend><small>Pergunta 3 de 12</small>Como se diz “obrigado”?</legend><label><input type="radio" name="q2" value="0"> <span lang="fr">Pardon</span></label><label><input type="radio" name="q2" value="0"> <span lang="fr">Salut</span></label><label><input type="radio" name="q2" value="1"> <span lang="fr">Merci</span></label><label><input type="radio" name="q2" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="A2" hidden><legend><small>Pergunta 4 de 12</small>Hier, je ___ au cinéma.</legend><label><input type="radio" name="q3" value="0"> <span lang="fr">ai allé</span></label><label><input type="radio" name="q3" value="0"> <span lang="fr">vais</span></label><label><input type="radio" name="q3" value="1"> <span lang="fr">suis allé</span></label><label><input type="radio" name="q3" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="A2" hidden><legend><small>Pergunta 5 de 12</small>Tu veux du café ? Non, je n’___ veux pas.</legend><label><input type="radio" name="q4" value="1"> <span lang="fr">en</span></label><label><input type="radio" name="q4" value="0"> <span lang="fr">y</span></label><label><input type="radio" name="q4" value="0"> <span lang="fr">le</span></label><label><input type="radio" name="q4" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="A2" hidden><legend><small>Pergunta 6 de 12</small>Quand j’étais petit, je ___ au foot tous les jours.</legend><label><input type="radio" name="q5" value="0"> <span lang="fr">jouerai</span></label><label><input type="radio" name="q5" value="1"> <span lang="fr">jouais</span></label><label><input type="radio" name="q5" value="0"> <span lang="fr">joue</span></label><label><input type="radio" name="q5" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="B1" hidden><legend><small>Pergunta 7 de 12</small>S’il fait beau demain, nous ___ à la plage.</legend><label><input type="radio" name="q6" value="0"> <span lang="fr">irions</span></label><label><input type="radio" name="q6" value="1"> <span lang="fr">irons</span></label><label><input type="radio" name="q6" value="0"> <span lang="fr">allions</span></label><label><input type="radio" name="q6" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="B1" hidden><legend><small>Pergunta 8 de 12</small>Il faut que tu ___ tes devoirs.</legend><label><input type="radio" name="q7" value="1"> <span lang="fr">fasses</span></label><label><input type="radio" name="q7" value="0"> <span lang="fr">fais</span></label><label><input type="radio" name="q7" value="0"> <span lang="fr">feras</span></label><label><input type="radio" name="q7" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="B1" hidden><legend><small>Pergunta 9 de 12</small>C’est la ville ___ je suis né.</legend><label><input type="radio" name="q8" value="0"> <span lang="fr">que</span></label><label><input type="radio" name="q8" value="0"> <span lang="fr">dont</span></label><label><input type="radio" name="q8" value="1"> <span lang="fr">où</span></label><label><input type="radio" name="q8" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="B2" hidden><legend><small>Pergunta 10 de 12</small>Si j’avais su, je ___ plus tôt.</legend><label><input type="radio" name="q9" value="0"> <span lang="fr">viendrai</span></label><label><input type="radio" name="q9" value="1"> <span lang="fr">serais venu</span></label><label><input type="radio" name="q9" value="0"> <span lang="fr">étais venu</span></label><label><input type="radio" name="q9" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="B2" hidden><legend><small>Pergunta 11 de 12</small>Bien qu’il ___ fatigué, il continue à travailler.</legend><label><input type="radio" name="q10" value="0"> <span lang="fr">est</span></label><label><input type="radio" name="q10" value="0"> <span lang="fr">sera</span></label><label><input type="radio" name="q10" value="1"> <span lang="fr">soit</span></label><label><input type="radio" name="q10" value="0"> Não sei</label></fieldset>
-<fieldset data-nivel="B2" hidden><legend><small>Pergunta 12 de 12</small>Voici le livre ___ je t’ai parlé.</legend><label><input type="radio" name="q11" value="1"> <span lang="fr">dont</span></label><label><input type="radio" name="q11" value="0"> <span lang="fr">que</span></label><label><input type="radio" name="q11" value="0"> <span lang="fr">auquel</span></label><label><input type="radio" name="q11" value="0"> Não sei</label></fieldset>
-      <p id="aviso" role="alert"></p>
-      <div class="botoes"><button class="btn vazado" type="button" id="voltar">Voltar</button><button class="btn" type="submit" id="avancar">Próxima</button></div>
-    </form>
-    <div id="resultado" class="cartao" hidden tabindex="-1">
-      <h3 id="nivel-texto"></h3>
-      <p id="nivel-detalhe"></p>
-      <p>Agora marque um Meet para ver a expressão oral e a compreensão. Copie o resultado e envie para a Yanara.</p>
-      <div class="botoes"><a class="btn" href="#agendar">Agendar o Meet</a><button class="btn vazado" type="button" id="copiar">Copiar resultado</button><button class="btn vazado" type="button" id="refazer">Refazer</button></div>
-    </div>
+<!-- 5. Como escolher -->
+<section class="alt" id="escolher">
+  <div class="wrap">
+    <p class="olho">Como escolher</p>
+    <h2>O que você procura agora?</h2>
+    <p class="intro">Toque na frase que mais parece com você para ver a opção indicada. Não é um teste de nível: na conversa você confirma o melhor caminho.</p>
+    <ul class="escolha">
+      <li><a href="#imersao"><span>Nunca estudei francês</span><strong>Imersão em Francês</strong></a></li>
+      <li><a href="#clube"><span>Quero ler e trocar ideias sobre livros</span><strong>Clube de Leitura Bilíngue</strong></a></li>
+      <li><a href="#aulas"><span>Quero conversar mais ou rever a gramática</span><strong>Aulas do Ateliê</strong></a></li>
+      <li><a href="#viagem"><span>Vou viajar</span><strong>Curso Viagem</strong></a></li>
+      <li><a href="#prova"><span>Vou fazer DELF/DALF ou TCF/TEF</span><strong>Proficiência</strong></a></li>
+      <li><a href="#mentoria"><span>Quero atenção individual</span><strong>Mentoria particular</strong></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- 6. Agendamento -->
-<section id="agendar">
-  <div class="wrap estreito">
-    <p class="olho">Agendamento</p>
-    <h2>Marque um momento comigo</h2>
-    <div id="agenda" class="cartao">
-      <p>O calendário com os horários livres será ligado aqui. Por enquanto, peça um horário por mensagem.</p>
-      <a class="btn" data-contato data-msg="Olá, Yanara! Quero agendar um Meet." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Pedir um horário</a>
-    </div>
-  </div>
-</section>
+<!-- 6. Depoimentos: incluir aqui somente depois de ter textos autorizados pelos alunos -->
 
 <!-- 7. Perguntas frequentes -->
 <section id="duvidas">
@@ -500,7 +408,7 @@ button.btn[hidden]{display:none}
     </details>
     <details>
       <summary>Qual é o valor?</summary>
-      <p>Combine direto com a Yanara.</p>
+      <p>Fale com a Yanara para saber o valor da Imersão e do Clube. Para as aulas, veja também a <a href="https://parluno.com/unique.cursos" target="_blank" rel="noopener">página de planos e horários</a>.</p>
     </details>
   </div>
 </section>
@@ -547,59 +455,6 @@ function menu(abrir) {
 botao.addEventListener("click", () => menu(!nav.classList.contains("aberto")));
 nav.addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
-</script>
-<div class="progresso" aria-hidden="true"></div>
-<script>
-(()=>{
-const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const palco=document.querySelector('.palco'),cenas=[...palco.querySelectorAll('.cena')],ctr=palco.querySelector('.controles');
-let atual=0,timer,parado=calmo;
-const botoes=cenas.map((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c.dataset.nome;b.onclick=()=>{parar();ir(i)};ctr.append(b);return b});
-const pausa=document.createElement('button');pausa.type='button';ctr.append(pausa);
-function ir(i){atual=(i+cenas.length)%cenas.length;cenas.forEach((c,n)=>{c.classList.toggle('on',n===atual);c.inert=n!==atual});botoes.forEach((b,n)=>b.setAttribute('aria-pressed',n===atual));palco.style.setProperty('--fundo',cenas[atual].dataset.fundo)}
-function tocar(){clearInterval(timer);pausa.textContent=parado?'▶ Rodar':'❚❚ Pausar';if(!parado)timer=setInterval(()=>ir(atual+1),6000)}
-function parar(){parado=true;tocar()}
-pausa.onclick=()=>{parado=!parado;tocar()};
-let x0=null;palco.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-palco.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60){parar();ir(atual+(d<0?1:-1))}},{passive:true});
-ir(0);tocar();
-const barra=document.querySelector('.progresso');
-addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;barra.style.transform=`scaleX(${m?scrollY/m:0})`},{passive:true});
-if(!calmo&&'IntersectionObserver'in window){
- const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');o.unobserve(e.target)}}),{threshold:.08});
- document.querySelectorAll('main section:not(.palco) h2,.cartao,.programa,.aulas,.escolha li,details,.fatos div,#quem-sou .col-foto,#quem-sou .texto').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';o.observe(el)});
-}
-})();
-</script>
-<script>
-/* AGENDA GOOGLE: cole aqui o link da "Agenda de compromissos" da Yanara.
-   Vazio = aparece o botao de pedir horario por mensagem. */
-const AGENDA = "";
-if (AGENDA) {
-  document.getElementById('agenda').innerHTML = '<iframe title="Horários livres para agendar" loading="lazy"></iframe><p><a target="_blank" rel="noopener">Abrir a agenda em outra aba</a></p>';
-  document.querySelector('#agenda iframe').src = AGENDA;
-  document.querySelector('#agenda a').href = AGENDA;
-}
-(()=>{
-const $=id=>document.getElementById(id),form=$('teste'),res=$('resultado'),qs=[...form.querySelectorAll('fieldset')];
-let n=0,frase='';
-function mostra(i){n=i;qs.forEach((q,k)=>q.hidden=k!==i);$('voltar').hidden=i===0;$('avancar').textContent=i===qs.length-1?'Ver resultado':'Próxima';$('aviso').textContent=''}
-function inicio(){form.reset();form.hidden=false;res.hidden=true;$('comecar').hidden=true;$('copiar').textContent='Copiar resultado';mostra(0)}
-$('comecar').onclick=$('refazer').onclick=inicio;
-$('voltar').onclick=()=>mostra(n-1);
-form.onsubmit=e=>{e.preventDefault();
- if(!qs[n].querySelector(':checked')){$('aviso').textContent='Escolha uma opção para continuar.';return}
- if(n<qs.length-1){mostra(n+1);return}
- const pontos={A1:0,A2:0,B1:0,B2:0};qs.forEach(q=>pontos[q.dataset.nivel]+=+q.querySelector(':checked').value);
- let passou=0;for(const k of ['A1','A2','B1','B2']){if(pontos[k]<2)break;passou++}
- const nome=['Iniciante','Por volta do A1','Por volta do A2','Por volta do B1','B2 ou acima'][passou];
- const total=Object.values(pontos).reduce((a,b)=>a+b,0);
- $('nivel-texto').textContent='Estimativa: '+nome;
- $('nivel-detalhe').textContent='Você acertou '+total+' de '+qs.length+' perguntas.';
- frase='Olá, Yanara! Fiz o teste do site: '+nome+' ('+total+' de '+qs.length+'). Quero marcar um Meet.';
- form.hidden=true;res.hidden=false;res.classList.add('visto');res.focus()};
-$('copiar').onclick=()=>navigator.clipboard.writeText(frase).then(()=>$('copiar').textContent='Copiado!',()=>$('copiar').textContent=frase);
-})();
 </script>
 </body>
 </html>
