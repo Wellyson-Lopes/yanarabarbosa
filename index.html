@@ -217,6 +217,36 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 button.btn[hidden]{display:none}
 #agenda iframe{width:100%;height:640px;border:0;border-radius:12px;background:#fff}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Versao 3: mesa de cartoes-postais ===== */
+.mesa{padding:48px 0 64px;overflow:hidden;background:radial-gradient(circle at 80% 10%,#2c2557,transparent 55%),#14122a}
+.mesa-grade{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.mesa-grade>*{min-width:0}
+.mesa h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:1.02;margin:16px 0}
+.selo{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--claro);font-weight:700}
+.bilhete{font-family:Caveat,cursive;font-size:1.7rem;color:var(--cor);margin-bottom:24px;transform:rotate(-2deg)}
+.retrato-postal{position:relative;margin:0 auto;width:min(100%,320px);background:#fbf3e6;padding:14px 14px 8px;transform:rotate(4deg);box-shadow:0 30px 60px rgba(0,0,0,.55);animation:pousa .9s cubic-bezier(.2,.8,.2,1) both}
+.retrato-postal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:68% 50%}
+.retrato-postal figcaption{font-family:Caveat,cursive;font-size:1.8rem;color:#1b2a5e;text-align:center}
+.carimbo{position:absolute;left:-34px;top:-26px;width:104px;height:104px;border-radius:50%;border:3px double var(--cor);color:var(--cor);background:#14122a;display:grid;place-content:center;text-align:center;font-size:.7rem;font-weight:700;text-transform:uppercase;transform:rotate(-16deg)}
+.postais{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.postal{display:block;min-width:0;background:#fbf3e6;color:#1b2a5e;padding:12px 12px 14px;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--g));transition:transform .35s;animation:distribui .8s var(--d) cubic-bezier(.2,.8,.2,1) backwards}
+.postal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
+.postal strong{display:block;font-family:var(--serif);font-size:1.2rem}
+.postal span{font-family:Caveat,cursive;font-size:1.35rem;color:#a8461f}
+.postal:hover,.postal:focus-visible{transform:rotate(0) translateY(-12px) scale(1.03)}
+.p1{--g:-3deg;--d:.2s}.p2{--g:2deg;--d:.35s}.p3{--g:-1.5deg;--d:.5s}
+@keyframes pousa{from{opacity:0;transform:translateY(-50px) rotate(14deg)}}
+@keyframes distribui{from{opacity:0;transform:translateY(80px) rotate(12deg)}}
+@media (max-width:900px){
+ .postais{display:flex;padding:18px 4px;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-top:32px}
+ .postal{flex:0 0 76%;scroll-snap-align:center}
+ .mesa-grade{grid-template-columns:1fr}
+ .retrato-postal{width:min(72%,280px)}
+ .carimbo{left:-22px}
+}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -240,29 +270,26 @@ button.btn[hidden]{display:none}
 
 <main id="conteudo">
 
-<section class="palco" id="topo" aria-label="Destaques">
-    <h1>Yanara Barbosa, professora de francês em João Pessoa e online</h1>
-    <div class="cena wrap on" data-fundo="#1b2a5e" data-nome="Yanara">
-      <span class="gigante" aria-hidden="true">Bonjour</span>
-      <div class="texto-cena"><p class="rot">Professora de francês · João Pessoa e online</p><p class="titulo">Viva experiências em língua francesa</p><p class="sub">Para começar do zero, ler, conversar, viajar ou fazer uma prova.</p><div class="acoes"><a class="btn" href="#nivel">Descobrir meu nível</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/profile.jpg" alt="Professora Yanara Barbosa" style="object-position:62% 50%"></div>
+<section class="mesa" id="topo">
+  <div class="wrap mesa-grade">
+    <div class="mesa-texto">
+      <p class="selo">Professora de francês · João Pessoa e online</p>
+      <h1>Viva experiências em <em>língua francesa</em></h1>
+      <p class="bilhete">Bonjour ! Escolha um cartão ou comece pelo teste.</p>
+      <div class="botoes">
+        <a class="btn" href="#nivel">Descobrir meu nível</a>
+        <a class="btn vazado" href="#agendar">Agendar um momento</a>
+      </div>
     </div>
-    <div class="cena wrap" data-fundo="#8a3b1f" data-nome="Imersão" inert>
-      <span class="gigante" aria-hidden="true">Allons-y</span>
-      <div class="texto-cena"><p class="rot">Para quem nunca estudou</p><p class="titulo">Imersão em Francês</p><p class="sub">18h para experimentar, aprender e se expressar em francês. Dezembro de 2026.</p><div class="acoes"><a class="btn" href="#imersao">Conhecer a Imersão</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/post_2.jpg" alt="Divulgação da Imersão em Francês"></div>
-    </div>
-    <div class="cena wrap" data-fundo="#5c1736" data-nome="Clube" inert>
-      <span class="gigante" aria-hidden="true">Lire</span>
-      <div class="texto-cena"><p class="rot">Literatura · Língua · Cultura</p><p class="titulo">Clube de Leitura Bilíngue</p><p class="sub">Um encontro entre pessoas, histórias e idiomas. 2ª edição em dezembro de 2026.</p><div class="acoes"><a class="btn" href="#clube">Conhecer o Clube</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/post_3.jpg" alt="Yanara Barbosa com um livro em português e em francês"></div>
-    </div>
-    <div class="cena wrap" data-fundo="#1f4a3d" data-nome="Aulas" inert>
-      <span class="gigante" aria-hidden="true">Parler</span>
-      <div class="texto-cena"><p class="rot">Ateliê Francês</p><p class="titulo">Aulas para o seu objetivo</p><p class="sub">Conversação, gramática, viagem, exames e mentoria particular.</p><div class="acoes"><a class="btn" href="#aulas">Ver as aulas</a><a class="btn vazado" data-contato data-msg="Olá, Yanara! Vim pelo site e quero conversar sobre as aulas de francês." href="https://ig.me/m/yanarabarbosa" target="_blank" rel="noopener">Falar com a Yanara</a></div></div>
-      <div class="quadro"><img src="assets/images/post_4.jpg" alt="Computador e xícara sobre a mesa de estudo" style="object-position:50% 0"></div>
-    </div>
-    <div class="controles"></div>
+    <figure class="retrato-postal">
+      <img src="assets/images/profile.jpg" alt="Professora Yanara Barbosa">
+      <figcaption>Yanara Barbosa</figcaption>
+      <span class="carimbo" aria-hidden="true">João Pessoa<br>✦ PB ✦</span>
+    </figure>
+  </div>
+  <div class="postais wrap" role="group" aria-label="Cursos">
+<a class="postal p1" href="#imersao"><img src="assets/images/post_2.jpg" alt=""><strong>Imersão em Francês</strong><span>para começar do zero</span></a><a class="postal p2" href="#clube"><img src="assets/images/post_3.jpg" alt=""><strong>Clube de Leitura</strong><span>ler e conversar</span></a><a class="postal p3" href="#aulas"><img src="assets/images/post_4.jpg" alt="" style="object-position:50% 0"><strong>Aulas do Ateliê</strong><span>viagem, exames e mais</span></a>
+  </nav>
 </section>
 
 <div class="faixa" aria-hidden="true"><div><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span><span>Bonjour ✦ Aprender para se comunicar ✦ Errar também é aprender ✦ Aprendo e ensino-me ✦</span></div></div>
@@ -552,17 +579,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false);
 <script>
 (()=>{
 const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const palco=document.querySelector('.palco'),cenas=[...palco.querySelectorAll('.cena')],ctr=palco.querySelector('.controles');
-let atual=0,timer,parado=calmo;
-const botoes=cenas.map((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c.dataset.nome;b.onclick=()=>{parar();ir(i)};ctr.append(b);return b});
-const pausa=document.createElement('button');pausa.type='button';ctr.append(pausa);
-function ir(i){atual=(i+cenas.length)%cenas.length;cenas.forEach((c,n)=>{c.classList.toggle('on',n===atual);c.inert=n!==atual});botoes.forEach((b,n)=>b.setAttribute('aria-pressed',n===atual));palco.style.setProperty('--fundo',cenas[atual].dataset.fundo)}
-function tocar(){clearInterval(timer);pausa.textContent=parado?'▶ Rodar':'❚❚ Pausar';if(!parado)timer=setInterval(()=>ir(atual+1),6000)}
-function parar(){parado=true;tocar()}
-pausa.onclick=()=>{parado=!parado;tocar()};
-let x0=null;palco.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-palco.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60){parar();ir(atual+(d<0?1:-1))}},{passive:true});
-ir(0);tocar();
+
 const barra=document.querySelector('.progresso');
 addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;barra.style.transform=`scaleX(${m?scrollY/m:0})`},{passive:true});
 if(!calmo&&'IntersectionObserver'in window){
